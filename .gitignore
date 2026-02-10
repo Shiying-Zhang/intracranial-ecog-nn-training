@@ -1,0 +1,49 @@
+# ==================== 大数据文件 ====================
+# ECoG数据太大，不适合上传到GitHub
+# 请从ModelScope下载: yzer886/intracranial-ecog-data
+
+ECoG_Data/
+
+# 模型输出
+modelArchitecture/output/
+*.pt
+*.pth
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# 日志
+*.log
