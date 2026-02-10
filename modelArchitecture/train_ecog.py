@@ -155,7 +155,7 @@ def load_all_data(data_dir, max_samples=4):
 
         loaded = 0
         for f in ecog_files:
-            if loaded >= max_samples:
+            if max_samples > 0 and loaded >= max_samples:
                 break
 
             ecog_path = ecog_dir / f
