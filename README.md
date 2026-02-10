@@ -59,7 +59,7 @@
 
 大型数据集（12GB）托管在魔搭社区（ModelScope），请访问：
 
-**[ECoG数据集下载页面](https://www.modelscope.cn/datasets/Shiying-Zhang/intracranial-ecog-data)**
+**[ECoG数据集下载页面](https://www.modelscope.cn/datasets/yzer886/intracranial-ecog-data)**
 
 或者使用ModelScope SDK：
 
@@ -67,7 +67,7 @@
 from modelscope import snapshot_download
 
 data_path = snapshot_download(
-    repo_id='Shiying-Zhang/intracranial-ecog-data',
+    repo_id='yzer886/intracranial-ecog-data',
     revision='master'
 )
 ```
