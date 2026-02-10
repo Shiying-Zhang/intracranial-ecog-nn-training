@@ -55,8 +55,8 @@ print(f"设备: {device}")
 
 # 训练参数
 BATCH_SIZE = 2
-EPOCHS = 20
-LEARNING_RATE = 1e-4
+EPOCHS = 70
+LEARNING_RATE = 1e-5
 NUM_WORKERS = 0
 MAX_SAMPLES = 4  # 每个患者最多加载样本数
 
@@ -378,12 +378,27 @@ def main():
     opt = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)
     crit = nn.MSELoss()
 
-    print("\n步骤4: 开始训练")
+    # 尝试从最佳模型恢复
+    best_ckpt = OUTPUT_DIR / "best_model.pt"
+    start_epoch = 0
     best_loss = float('inf')
+    if best_ckpt.exists():
+        try:
+            ckpt = torch.load(best_ckpt, map_location=device, weights_only=False)
+            model.load_state_dict(ckpt['model'])
+            opt.load_state_dict(ckpt['opt'])
+            best_loss = ckpt.get('best_val_loss', float('inf'))
+            start_epoch = ckpt.get('epoch', -1) + 1
+            print(f"\n从 epoch {start_epoch} 恢复训练，最佳损失: {best_loss:.4f}")
+        except Exception as e:
+            print(f"\n无法从检查点恢复: {e}")
+            print("从头开始训练...")
+
+    print("\n步骤4: 开始训练")
     train_losses = []
     val_losses = []
 
-    for epoch in range(EPOCHS):
+    for epoch in range(start_epoch, EPOCHS):
         print(f"\nEpoch {epoch+1}/{EPOCHS}")
         t_loss = train_epoch(model, train_loader, opt, crit, device)
         v_loss = evaluate(model, val_loader, crit, device)
@@ -398,6 +413,7 @@ def main():
                 'model': model.state_dict(),
                 'opt': opt.state_dict(),
                 'stats': stats,
+                'best_val_loss': best_loss,
             }, OUTPUT_DIR / "best_model.pt")
             print("  [保存最佳模型]")
 
