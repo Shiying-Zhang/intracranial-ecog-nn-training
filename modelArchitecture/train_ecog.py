@@ -54,11 +54,11 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"设备: {device}")
 
 # 训练参数
-BATCH_SIZE = 2
-EPOCHS = 70
+BATCH_SIZE = 4  # 增加批次大小以充分利用GPU
+EPOCHS = 100
 LEARNING_RATE = 1e-5
 NUM_WORKERS = 0
-MAX_SAMPLES = 4  # 每个患者最多加载样本数
+MAX_SAMPLES = 0  # 0表示加载所有样本
 
 print(f"批次大小: {BATCH_SIZE}")
 print(f"训练轮数: {EPOCHS}")
